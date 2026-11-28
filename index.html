@@ -1,523 +1,58 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Для тебя ❤</title>
-
+<title>Лиана & Роберт — наш альбом</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Comfortaa:wght@500;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
-
-<style>
-/* ==================== ЦВЕТА И БАЗА ==================== */
-:root{
-  --pink:#a855f7;
-  --pink-deep:#7e22ce;
-  --ink:#2e1a3a;
-  --muted:#7c5f8a;
-  --shadow:0 10px 30px rgba(168,85,247,.18);
-  --shadow-lg:0 18px 44px rgba(168,85,247,.26);
-}
-*,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;
-  font-family:'Nunito',system-ui,-apple-system,sans-serif;
-  color:var(--ink);
-  line-height:1.6;
-  overflow-x:hidden;
-  background:
-    radial-gradient(1100px 620px at 8% -8%, #f3e8ff 0%, rgba(243,232,255,0) 62%),
-    radial-gradient(900px 520px at 108% 6%, #ede9fe 0%, rgba(237,233,254,0) 58%),
-    linear-gradient(180deg,#faf5ff 0%,#f3e8ff 45%,#ede9fe 100%);
-  background-attachment:fixed;
-}
-img{display:block;max-width:100%}
-h1,h2,h3{font-family:'Comfortaa',cursive;line-height:1.2;margin:0}
-
-/* ==================== ЭКРАН-ОБЛОЖКА ==================== */
-.hero{
-  position:relative;min-height:100svh;display:grid;place-items:center;
-  overflow:hidden;padding:80px 22px;text-align:center;
-}
-.hero-inner{position:relative;z-index:2;max-width:760px}
-.eyebrow{
-  text-transform:uppercase;letter-spacing:.22em;font-size:.72rem;
-  font-weight:700;color:#9b7bb5;margin:0 0 14px;
-}
-.hero h1{font-size:clamp(2rem,7vw,4rem);font-weight:700;margin:0 0 12px}
-.name{
-  background:linear-gradient(90deg,#a855f7,#d946ef);
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-}
-.amp{
-  display:inline-block;color:var(--pink);font-size:.8em;
-  animation:beat 1.7s ease-in-out infinite;
-}
-@keyframes beat{
-  0%,100%{transform:scale(1)}20%{transform:scale(1.28)}
-  35%{transform:scale(.95)}50%{transform:scale(1.15)}
-}
-.hero-sub{color:var(--muted);font-size:clamp(1rem,2.4vw,1.15rem);margin:0 0 20px}
-.days{
-  display:inline-block;background:#fff;border-radius:999px;padding:9px 20px;
-  box-shadow:var(--shadow);font-size:.95rem;font-weight:700;color:var(--pink-deep);
-  margin:0 0 28px;
-}
-.scroll{
-  display:inline-block;color:var(--pink-deep);text-decoration:none;
-  font-weight:700;font-size:.95rem;animation:bob 2s ease-in-out infinite;
-}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
-
-.hearts{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:1}
-.heart{position:absolute;bottom:-60px;opacity:0;animation:rise linear infinite}
-@keyframes rise{
-  0%{transform:translateY(0) scale(.5);opacity:0}
-  12%{opacity:.9}
-  100%{transform:translateY(-118vh) scale(1.15) rotate(25deg);opacity:0}
-}
-
-/* ==================== СЕКЦИИ ==================== */
-.section{max-width:1040px;margin:0 auto;padding:70px 22px}
-.section h2{font-size:clamp(1.45rem,4vw,2.25rem);text-align:center;font-weight:700}
-.section h2::after{
-  content:'';display:block;width:74px;height:4px;border-radius:4px;margin:16px auto 0;
-  background:linear-gradient(90deg,var(--pink),#c084fc);
-}
-.lead{
-  text-align:center;color:var(--muted);max-width:620px;
-  margin:20px auto 36px;font-size:1.02rem;
-}
-
-/* ==================== ПОЛЯРОИДЫ ==================== */
-.hero-photo{display:flex;justify-content:center;margin-top:38px}
-.hero-photo .polaroid{max-width:420px;width:100%}
-.polaroid{
-  background:#fff;padding:14px 14px 18px;border-radius:8px;
-  box-shadow:var(--shadow);transform:rotate(var(--rot,-2deg));
-  transition:transform .45s cubic-bezier(.2,.7,.3,1), box-shadow .45s;
-}
-.polaroid:hover{transform:rotate(0deg) scale(1.025);box-shadow:var(--shadow-lg)}
-.polaroid img{
-  width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:4px;
-  background:#f3e8ff;cursor:zoom-in;
-}
-.polaroid .cap{
-  font-family:'Caveat',cursive;font-size:1.45rem;text-align:center;
-  margin:10px 0 0;color:#5e3a6e;line-height:1.2;
-}
-
-/* ==================== «МЫ КАК…» ==================== */
-.duos{
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(285px,1fr));
-  gap:22px;
-}
-.duo{
-  background:#fff;border-radius:26px;padding:26px 20px 24px;text-align:center;
-  box-shadow:var(--shadow);
-  transition:transform .35s ease, box-shadow .35s ease;
-}
-.duo:hover{transform:translateY(-7px) rotate(-.8deg);box-shadow:var(--shadow-lg)}
-.faces{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:18px}
-.faces img{
-  width:92px;height:92px;border-radius:50%;object-fit:cover;
-  border:4px solid #fff;background:#f3e8ff;
-  box-shadow:0 6px 18px rgba(168,85,247,.28);cursor:zoom-in;
-}
-.faces .x{font-size:1.45rem;color:var(--pink);line-height:1}
-.duo h3{font-size:1.05rem;font-weight:700;margin-bottom:8px}
-.duo p{margin:0;font-size:.95rem;color:#6b4a7a}
-
-/* ==================== ПРИЧИНЫ ==================== */
-.reasons{
-  list-style:none;padding:0;max-width:720px;margin:36px auto 0;
-  display:grid;gap:14px;
-}
-.reasons li{
-  background:#fff;border-radius:18px;padding:16px 22px;
-  box-shadow:0 6px 20px rgba(168,85,247,.12);
-  display:flex;gap:14px;align-items:flex-start;font-size:1rem;
-}
-.reasons li::before{content:'❤';color:var(--pink);font-size:1.1rem;line-height:1.5}
-
-/* ==================== ПИСЬМО ==================== */
-.letter{
-  max-width:680px;margin:36px auto 0;padding:36px 32px;
-  background:linear-gradient(#faf5ff,#f3e8ff);border-radius:26px;
-  box-shadow:var(--shadow);transform:rotate(-.5deg);
-  font-family:'Caveat',cursive;font-size:1.5rem;line-height:1.5;color:#4a2e5a;
-}
-.letter p{margin:0 0 16px}
-.letter .sign{text-align:right;font-size:1.6rem;margin:0}
-
-/* ==================== ПОДВАЛ ==================== */
-footer{text-align:center;padding:60px 20px 90px;color:#a78bb5;font-size:.9rem}
-footer .big{font-size:1.6rem;color:var(--pink);margin-bottom:10px}
-
-/* ==================== КНОПКА МУЗЫКИ / ТОСТ ==================== */
-.music{
-  position:fixed;right:18px;bottom:18px;width:54px;height:54px;border-radius:50%;
-  border:none;background:#fff;color:var(--pink);font-size:1.35rem;cursor:pointer;
-  box-shadow:var(--shadow);z-index:50;transition:background .3s,color .3s;
-}
-.music.on{background:var(--pink);color:#fff;animation:spin 5s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.toast{
-  position:fixed;left:50%;bottom:88px;transform:translate(-50%,20px);
-  background:#2e1a3a;color:#fff;padding:11px 18px;border-radius:14px;
-  font-size:.88rem;opacity:0;pointer-events:none;transition:.3s;z-index:60;
-  max-width:88vw;text-align:center;
-}
-.toast.on{opacity:1;transform:translate(-50%,0)}
-
-/* ==================== ЛАЙТБОКС ==================== */
-.lightbox{
-  position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:20px;
-  background:rgba(30,10,40,.9);opacity:0;pointer-events:none;transition:opacity .3s;
-  cursor:zoom-out;
-}
-.lightbox.on{opacity:1;pointer-events:auto}
-.lightbox img{
-  max-width:92vw;max-height:86vh;border-radius:14px;
-  box-shadow:0 24px 70px rgba(0,0,0,.55);
-}
-
-/* ==================== ПОЯВЛЕНИЕ ПРИ СКРОЛЛЕ ==================== */
-.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.3,1)}
-.reveal.in{opacity:1;transform:none}
-
-@media (prefers-reduced-motion: reduce){
-  *{animation:none !important;transition:none !important}
-  .reveal{opacity:1;transform:none}
-}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-<!-- ===== лайтбокс ===== -->
-<div class="lightbox" id="lightbox"><img alt=""></div>
-
-<!-- ===== музыка (положи файл music/song.mp3) ===== -->
-<audio id="bgm" src="music/song.mp3" loop preload="none"></audio>
-<button class="music" id="musicBtn" title="Включить музыку">♪</button>
-<div class="toast" id="toast"></div>
-
-<!-- ===== ОБЛОЖКА ===== -->
-<header class="hero">
-  <div class="hearts" id="hearts"></div>
-  <div class="hero-inner">
-    <p class="eyebrow">с любовью, только для тебя</p>
-    <h1>
-      <span class="name">Роберт</span>
-      <span class="amp">❤</span>
-      <span class="name">Лиана</span>
-    </h1>
-    <p class="hero-sub">Маленькая открытка, собранная из наших моментов</p>
-    <p class="days" id="days"></p>
-    <a class="scroll" href="#us">листай вниз ↓</a>
+<!-- ================= ЭКРАН ВХОДА ================= -->
+<div id="lock">
+  <div class="lock-card" id="lock-card">
+    <span class="lock-heart">♡</span>
+    <h1>Лиана &amp; Роберт</h1>
+    <p class="hint">Этот альбом только для нас.<br>Введи дату, когда мы начали встречаться.</p>
+    <input type="password" id="pass" placeholder="ДДММГГГГ" autocomplete="current-password" inputmode="numeric" maxlength="8">
+    <button id="enter">Открыть альбом</button>
+    <p class="lock-error" id="error"></p>
   </div>
-</header>
+</div>
 
-<main>
+<!-- ================= АЛЬБОМ ================= -->
+<div id="album" class="is-hidden">
+  <header class="hero">
+    <h1>Лиана <span class="amp">&amp;</span> Роберт</h1>
+    <p class="sub">наш фотоальбом</p>
+    <div class="rule"></div>
+  </header>
 
-  <!-- ===== ГЛАВНОЕ ФОТО ===== -->
-  <section class="section" id="us">
-    <h2>Это мы</h2>
-    <div class="hero-photo reveal">
-      <figure class="polaroid" style="--rot:-1.5deg">
-        <img class="zoom" src="photo.jpg" alt="Наше главное фото" data-ph="Наше фото">
-        <figcaption class="cap">самое первое фото</figcaption>
-      </figure>
-    </div>
-  </section>
+  <div class="topbar">
+    <span class="count" id="count"></span>
+    <button class="logout" id="logout">Выйти</button>
+  </div>
 
-  <!-- ===== МЫ КАК… ===== -->
-  <section class="section">
-    <h2>Мы как…</h2>
-    <p class="lead">Каждый раз, когда смотрю аниме или листаю мемы, думаю: «это же про нас».</p>
+  <main class="grid" id="grid"></main>
 
-    <div class="duos">
+  <footer>сделано с любовью</footer>
+</div>
 
-      <!-- карточка 1 -->
-      <article class="duo reveal">
-        <div class="faces">
-          <img class="zoom" src="1.jpg" alt="Канеки" data-ph="Он">
-          <span class="x">❤</span>
-          <img class="zoom" src="2.jpg" alt="Тоука" data-ph="Она">
-        </div>
-        <h3>Мы как Канеки и Тоука</h3>
-        <p>Даже в самом мрачном мире мы находим друг друга — и это делает нас сильнее.</p>
-      </article>
+<!-- ================= ЛАЙТБОКС ================= -->
+<div id="lightbox">
+  <button class="lb-btn" id="lb-close" aria-label="Закрыть">×</button>
+  <button class="lb-btn" id="lb-prev" aria-label="Назад">‹</button>
+  <button class="lb-btn" id="lb-next" aria-label="Вперёд">›</button>
+  <img id="lb-img" src="" alt="">
+  <div id="lb-caption">
+    <span class="d" id="lb-date"></span>
+    <span class="t" id="lb-text"></span>
+  </div>
+</div>
 
-      <!-- карточка 2 -->
-      <article class="duo reveal">
-        <div class="faces">
-          <img class="zoom" src="3.jpg" alt="Каска" data-ph="Она">
-          <span class="x">❤</span>
-          <img class="zoom" src="4.jpg" alt="Гатс" data-ph="Он">
-        </div>
-        <h3>Мы как Каска и Гатс</h3>
-        <p>Ты — моя сила, а я — твой покой. Вместе мы справимся со всем.</p>
-      </article>
-
-      <!-- карточка 3 -->
-      <article class="duo reveal">
-        <div class="faces">
-          <img class="zoom" src="6.jpg" alt="Энди" data-ph="Он">
-          <span class="x">❤</span>
-          <img class="zoom" src="5.jpg" alt="Лейлей" data-ph="Она">
-        </div>
-        <h3>Мы как Энди и Лейлей</h3>
-        <p>У нас своя странная связь, и никто другой её всё равно не поймёт.</p>
-      </article>
-
-      <!-- карточка 4 -->
-      <article class="duo reveal">
-        <div class="faces">
-          <img class="zoom" src="7.jpg" alt="Сиси" data-ph="Она">
-          <span class="x">❤</span>
-          <img class="zoom" src="8.jpg" alt="Лелуш" data-ph="Он">
-        </div>
-        <h3>Мы как Сиси и Лелуш</h3>
-        <p>Ты — мой самый хитрый план, а я — твоя вечная спутница.</p>
-      </article>
-
-      <!-- карточка 5 -->
-      <article class="duo reveal">
-        <div class="faces">
-          <img class="zoom" src="9.jpg" alt="Бьякуя" data-ph="Он">
-          <span class="x">❤</span>
-          <img class="zoom" src="10.jpg" alt="Хисана" data-ph="Она">
-        </div>
-        <h3>Мы как Бьякуя и Хисана</h3>
-        <p>Моя нежность к тебе сильнее любых правил и времени.</p>
-      </article>
-
-      <!-- карточка 6 -->
-      <article class="duo reveal">
-        <div class="faces">
-          <img class="zoom" src="12.jpg" alt="Шенделзари" data-ph="Фото">
-          <span class="x">❤</span>
-          <img class="zoom" src="11.jpg" alt="Драгонас" data-ph="Фото">
-        </div>
-        <h3>Мы как Шенделзари и Драгонас</h3>
-        <p>Наша история — как легенда: немного магии, немного судьбы и очень много нас.</p>
-      </article>
-
-    </div>
-  </section>
-
-  <!-- ===== ПРИЧИНЫ ===== -->
-    <section class="section">
-    <h2>За что я тебя люблю</h2>
-    <ul class="reasons">
-      <li class="reveal">За то, что ты слушаешь мои истории до конца, даже когда они бесконечные.</li>
-      <li class="reveal">За твои объятия, в которых любой плохой день становится нормальным.</li>
-      <li class="reveal">За то, что рядом с тобой можно быть собой и не бояться.</li>
-      <li class="reveal">За то, что ты выбираешь меня каждый день. И я тебя тоже.</li>
-      <li class="reveal">За твои смешные шутки, из-за которых я смеюсь даже когда не хотела.</li>
-      <li class="reveal">За то, что ты нежен со мной — в мелочах, которые я замечаю и берегу.</li>
-      <li class="reveal">За то, как мне весело с тобой — даже обычный день превращается в приключение.</li>
-      <li class="reveal">За то, что я с тобой по-настоящему счастлива.</li>
-    </ul>
-  </section>
-
-  <!-- ===== ПИСЬМО ===== -->
-  <section class="section">
-    <h2>Письмо для тебя</h2>
-    <div class="letter reveal">
-      <p>Любимый,</p>
-      <p>
-        если бы мне сказали выбрать один день, чтобы прожить его снова, я бы выбрала
-        тот, в котором мы встретились. А потом попросила бы ещё пару тысяч таких дней.
-      </p>
-      <p>
-        Спасибо, что ты рядом. За большие поступки и за маленькие глупости,
-        за терпение и за нежность. Я очень тебя люблю.
-      </p>
-      <p class="sign">Твой лисенок ❤</p>
-    </div>
-  </section>
-
-</main>
-
-<footer>
-  <div class="big">❤</div>
-  <div>сделано с любовью</div>
-</footer>
-
-<script>
-/* =========================================================
-   НАСТРОЙКИ
-   ========================================================= */
-const START_DATE = '2026-07-05'; // ← дата начала отношений
-
-
-/* =========================================================
-   Счётчик дней вместе
-   ========================================================= */
-(function(){
-  const el = document.getElementById('days');
-  const start = new Date(START_DATE + 'T00:00:00');
-  if (isNaN(start)) return;
-  const diff = Math.floor((Date.now() - start.getTime()) / 86400000);
-
-  if (diff < 0) {
-    el.textContent = 'мы вместе с 5 июля 2026 года';
-    return;
-  }
-  if (diff === 0) {
-    el.textContent = 'мы вместе сегодня!';
-    return;
-  }
-
-  function plural(n, one, few, many){
-    n = Math.abs(n) % 100;
-    const n1 = n % 10;
-    if (n > 10 && n < 20) return many;
-    if (n1 > 1 && n1 < 5) return few;
-    if (n1 === 1) return one;
-    return many;
-  }
-  el.textContent = 'мы вместе уже ' + diff + ' ' + plural(diff, 'день', 'дня', 'дней');
-})();
-
-
-/* =========================================================
-   Летящие сердечки на обложке
-   ========================================================= */
-(function(){
-  const box = document.getElementById('hearts');
-  const symbols = ['💜','💜','💜','💖','💕'];
-  for (let i = 0; i < 20; i++){
-    const s = document.createElement('span');
-    s.className = 'heart';
-    s.textContent = symbols[i % symbols.length];
-    s.style.left = (Math.random() * 100) + '%';
-    s.style.fontSize = (12 + Math.random() * 22) + 'px';
-    s.style.animationDuration = (8 + Math.random() * 9) + 's';
-    s.style.animationDelay = (-Math.random() * 14) + 's';
-    box.appendChild(s);
-  }
-})();
-
-
-/* =========================================================
-   Заглушки вместо отсутствующих картинок
-   ========================================================= */
-(function(){
-  function placeholder(text){
-    const svg =
-      '<svg xmlns="http://www.w3.org/2000/svg" width="700" height="800">' +
-      '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
-      '<stop offset="0" stop-color="#f3e8ff"/><stop offset="1" stop-color="#ede9fe"/>' +
-      '</linearGradient></defs>' +
-      '<rect width="700" height="800" fill="url(#g)"/>' +
-      '<text x="350" y="385" text-anchor="middle" font-family="Arial,sans-serif" font-size="46" fill="#a855f7">' +
-      text + '</text>' +
-      '<text x="350" y="438" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" fill="#c084fc">' +
-      'замени картинку' + '</text></svg>';
-    return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-  }
-
-  document.querySelectorAll('img[data-ph]').forEach(function(img){
-    img.addEventListener('error', function(){
-      img.src = placeholder(img.dataset.ph);
-    }, {once:true});
-    if (img.complete && img.naturalWidth === 0){
-      img.dispatchEvent(new Event('error'));
-    }
-  });
-})();
-
-
-/* =========================================================
-   Появление секций при скролле
-   ========================================================= */
-(function(){
-  const items = document.querySelectorAll('.reveal');
-  if (!('IntersectionObserver' in window)){
-    items.forEach(el => el.classList.add('in'));
-    return;
-  }
-  const io = new IntersectionObserver(function(entries){
-    entries.forEach(function(entry){
-      if (entry.isIntersecting){
-        entry.target.classList.add('in');
-        io.unobserve(entry.target);
-      }
-    });
-  }, {threshold: 0.15});
-  items.forEach(el => io.observe(el));
-})();
-
-
-/* =========================================================
-   Лайтбокс (увеличение фото по клику)
-   ========================================================= */
-(function(){
-  const lb = document.getElementById('lightbox');
-  const lbImg = lb.querySelector('img');
-
-  function close(){
-    lb.classList.remove('on');
-    document.body.style.overflow = '';
-  }
-
-  document.addEventListener('click', function(e){
-    const img = e.target.closest('img.zoom');
-    if (img){
-      lbImg.src = img.src;
-      lbImg.alt = img.alt || '';
-      lb.classList.add('on');
-      document.body.style.overflow = 'hidden';
-      return;
-    }
-    if (e.target === lb || e.target === lbImg) close();
-  });
-
-  document.addEventListener('keydown', function(e){
-    if (e.key === 'Escape') close();
-  });
-})();
-
-
-/* =========================================================
-   Музыка
-   ========================================================= */
-(function(){
-  const audio = document.getElementById('bgm');
-  const btn = document.getElementById('musicBtn');
-
-  btn.addEventListener('click', function(){
-    if (audio.paused){
-      audio.play().then(function(){
-        btn.classList.add('on');
-      }).catch(function(){
-        toast('Положи файл music/song.mp3 рядом с открыткой 🎵');
-      });
-    } else {
-      audio.pause();
-      btn.classList.remove('on');
-    }
-  });
-})();
-
-
-/* =========================================================
-   Всплывающее сообщение
-   ========================================================= */
-let toastTimer;
-function toast(message){
-  const el = document.getElementById('toast');
-  el.textContent = message;
-  el.classList.add('on');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(function(){ el.classList.remove('on'); }, 3400);
-}
-</script>
+<script src="script.js"></script>
 </body>
 </html>
